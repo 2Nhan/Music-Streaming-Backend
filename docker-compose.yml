@@ -1,9 +1,8 @@
-version: '3.8'
+version: "3.8"
 
 services:
-  micsu-app:
-    image: nhanle13/micsu-app:latest
-    container_name: micsu-app
+  micsu-app-blue:
+    image: ${APP_IMAGE:-nhanle13/micsu-app:latest}
     restart: always
     ports:
       - "8081:8081"
@@ -23,6 +22,42 @@ services:
       - mysql
     networks:
       - micsu-network
+    healthcheck:
+      test:
+        ["CMD", "wget", "-qO-", "http://localhost:8081/micsu/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  micsu-app-green:
+    image: ${APP_IMAGE:-nhanle13/micsu-app:latest}
+    restart: always
+    ports:
+      - "8082:8081"
+    env_file:
+      - .env
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=update
+      - SPRING_JPA_PROPERTIES_HIBERNATE_DIALECT=org.hibernate.dialect.MySQLDialect
+      - SPRING_JPA_SHOW_SQL=true
+      - SPRING_JPA_PROPERTIES_HIBERNATE_FORMAT_SQL=true
+      - DB_HOST=mysql
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    depends_on:
+      - redis
+      - mysql
+    networks:
+      - micsu-network
+    healthcheck:
+      test:
+        ["CMD", "wget", "-qO-", "http://localhost:8081/micsu/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
 
   redis:
     image: redis:alpine
@@ -60,7 +95,8 @@ services:
       - ./nginx/conf.d:/etc/nginx/conf.d
       - ./nginx/ssl:/etc/nginx/ssl
     depends_on:
-      - micsu-app
+      - micsu-app-blue
+      - micsu-app-green
     networks:
       - micsu-network
 
