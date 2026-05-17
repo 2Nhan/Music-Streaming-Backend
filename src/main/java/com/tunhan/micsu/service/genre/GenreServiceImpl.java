@@ -53,7 +53,7 @@ public class GenreServiceImpl implements GenreService {
                         requesterId,
                         songs.stream().map(Song::getId).toList())
                 : Collections.emptySet();
-
+                
         return PageResponse.<SongResponse>builder()
                 .content(songs.stream()
                         .map(song -> songMapper.toSongResponse(song,
