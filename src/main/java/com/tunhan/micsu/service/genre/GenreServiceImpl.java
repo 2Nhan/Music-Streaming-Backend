@@ -29,7 +29,7 @@ public class GenreServiceImpl implements GenreService {
     private final SongRepository songRepository;
     private final SongFavoriteRepository songFavoriteRepository;
     private final GenreMapper genreMapper;
-    private final SongMapper songMapper;
+    private final SongMapper songMapper;   
 
     @Override
     @Transactional(readOnly = true)
