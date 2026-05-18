@@ -38,6 +38,10 @@ public class Playlist extends BaseEntity {
     @Column(name = "song_count")
     private Long songCount = 0L;
 
+    public Long getSongCount() {
+        return songCount != null ? songCount : 0L;
+    }
+
     @Builder.Default
     @Enumerated(EnumType.STRING)
     @Column(name = "visibility", length = 10)

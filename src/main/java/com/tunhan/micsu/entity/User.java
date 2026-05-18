@@ -36,11 +36,23 @@ public class User extends BaseEntity {
     @Column(name = "followers_count")
     private Long followersCount = 0L;
 
+    public Long getFollowersCount() {
+        return followersCount != null ? followersCount : 0L;
+    }
+
     @Builder.Default
     @Column(name = "following_count")
     private Long followingCount = 0L;
 
+    public Long getFollowingCount() {
+        return followingCount != null ? followingCount : 0L;
+    }
+
     @Builder.Default
     @Column(name = "song_count")
     private Long songCount = 0L;
+
+    public Long getSongCount() {
+        return songCount != null ? songCount : 0L;
+    }
 }
